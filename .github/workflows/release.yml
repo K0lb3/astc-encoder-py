@@ -57,7 +57,7 @@ jobs:
   
   build_wheels_ubuntu_manylinux:
     name: Build x86 manylinux wheels on ubuntu-latest
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: release
 
     steps:
