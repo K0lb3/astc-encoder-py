@@ -191,10 +191,9 @@ class CustomBuildExt(build_ext):
                 # do some native optimizations for the current machine
                 # can't be used for generic builds
                 if "-arm" in self.plat_name or "-aarch64" in self.plat_name:
-                    native_arg = "-mcpu=native"
-                else:
-                    native_arg = "-march=native"
-                extra_compile_args.append(native_arg)
+                    extra_compile_args.append("-mcpu=native")
+                elif "riscv" not in self.plat_name:
+                    extra_compile_args.append("-march=native")
 
         for ext in self.extensions:
             ext: ASTCExtension
