@@ -116,8 +116,10 @@ jobs:
           platforms: all
 
       - name: Build wheels
-        uses: joerick/cibuildwheel@v2.21.2
+        uses: pypa/cibuildwheel@v4.4.0
         env:
+          CIBW_BUILD: "cp312-* pp3*"
+          CIBW_ENABLE: "pypy"
           CIBW_SKIP: "*x86_64 *i686"
           CIBW_TEST_SKIP: "*"
 
